@@ -1,0 +1,179 @@
+.attribution {
+    text-align: center;
+}
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
+.wrapper {
+    padding: 2em;
+    margin: auto;
+    background-color: #fff;
+    width: min(100% - 2em, 70ch);
+    border-radius: 10px;
+}
+h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: hsl(187, 24%, 22%);
+    margin-bottom: 1em;
+}
+.form__container {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+.form__initials,
+.form__radios {
+    display: flex;
+    gap: 1em;
+}
+.form__firstName,
+.form__lastName,
+.form__general-enquiry,
+.form__support-request {
+    width: 50%;
+}
+input:not(#consent),
+textarea,
+.form__general-enquiry,
+.form__support-request {
+    padding: 0.8em 1.2em;
+    border-radius: 7px;
+    border: 1px solid #929c9b;
+    resize: none;
+    cursor: pointer;
+}
+input:not(#consent):focus,
+textarea:focus,
+.form__general-enquiry:focus-within,
+.form__support-request:focus-within {
+    outline: 1.5px solid hsl(169, 82%, 27%);
+}
+.form__submit-btn {
+    margin-top: 1em;
+    padding: 0.8em;
+    border-radius: 10px;
+    border: transparent;
+    color: white;
+    background-color: hsl(169, 82%, 27%);
+    transition: background-color 0.3s;
+    cursor: pointer;
+}
+.form__submit-btn:hover {
+    background-color: #063f36;
+}
+.form__emailAddress,
+.form__firstName,
+.form__lastName,
+.form__queryType,
+.form__message {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+}
+fieldset {
+    border: transparent;
+}
+legend {
+    margin-bottom: 0.8em;
+}
+label,
+legend {
+    font-size: 14px;
+}
+.form__input-checkbox,
+.radio {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+}
+.form__support-request,
+.form__general-enquiry {
+    padding-left: 1.5em;
+}
+.form__input-checkbox {
+    margin: 0.5em 0;
+}
+.radio input,
+.form__checkbox input {
+    display: none;
+}
+.radio__icon,
+.checkbox__icon {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #999;
+    display: inline-block;
+}
+.radio__icon {
+    border-radius: 50%;
+}
+.radio input:checked + .radio__icon {
+    background: url("./icon-radio-selected.svg") center/contain no-repeat;
+    border: none;
+}
+.form__input-checkbox input:checked + .checkbox__icon {
+    background: url("./icon-checkbox-check.svg") center/contain no-repeat;
+    border: none;
+}
+.form__general-enquiry.selected,
+.form__support-request.selected {
+    border-color: hsl(169, 82%, 27%);
+    background-color: hsl(169, 82%, 90%);
+}
+.error-field {
+    color: hsl(0, 66%, 54%);
+    font-size: 14px;
+}
+.error,
+input:not(#consent).error {
+    border: 1px solid hsl(0, 66%, 54%);
+}
+.notification {
+    background-color: hsl(187, 24%, 22%);
+    border-radius: 10px;
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.4s,
+        visibility 0.4s;
+    width: 41ch;
+    padding: 1em;
+    top: 2.5%;
+    left: calc(50% - 20.5ch);
+    color: white;
+}
+.submitted {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1em;
+}
+.notification__body * {
+    font-size: 14px;
+}
+.notification__header {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+}
+@media (max-width: 600px) {
+    .wrapper {
+        margin-top: 1em;
+    }
+    .form__initials,
+    .form__radios {
+        flex-direction: column;
+        gap: 0.8em;
+    }
+    .form__firstName,
+    .form__lastName,
+    .form__general-enquiry,
+    .form__support-request {
+        width: 100%;
+    }
+}
