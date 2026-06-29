@@ -110,11 +110,11 @@ legend {
     border-radius: 50%;
 }
 .radio input:checked + .radio__icon {
-    background: url("./icon-radio-selected.svg") center/contain no-repeat;
+    background: url("/icon-radio-selected.svg") center/contain no-repeat;
     border: none;
 }
 .form__input-checkbox input:checked + .checkbox__icon {
-    background: url("./icon-checkbox-check.svg") center/contain no-repeat;
+    background: url("/icon-checkbox-check.svg") center/contain no-repeat;
     border: none;
 }
 .form__general-enquiry.selected,
