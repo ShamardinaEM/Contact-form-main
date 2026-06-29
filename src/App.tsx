@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import completeIcon from "./assets/icon-success-check.svg";
 import "./App.css";
 
@@ -94,9 +94,15 @@ function App() {
             setFields(newFields);
         }
     };
-    setTimeout(() => {
-        setIsSubmitted(false);
-    }, 10000);
+
+    useEffect(() => {
+        if (!isSubmitted) return;
+        const timer = setTimeout(() => {
+            setIsSubmitted(false);
+        }, 10000);
+        return () => clearTimeout(timer);
+    }, [isSubmitted]);
+
     return (
         <>
             <div className="wrapper">
@@ -236,8 +242,8 @@ function App() {
                                 checked={fields.consent.value as boolean}
                                 onChange={handleChange("consent")}
                             />
-                            <span className="checkbox__icon"></span>I nereby consent to
-                            being contacted by the team
+                            <span className="checkbox__icon"></span>I nereby
+                            consent to being contacted by the team
                             <span className="required"> *</span>
                         </label>
                         <div className="error-field">
