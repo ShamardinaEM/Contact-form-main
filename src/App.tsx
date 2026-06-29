@@ -99,7 +99,7 @@ function App() {
         if (!isSubmitted) return;
         const timer = setTimeout(() => {
             setIsSubmitted(false);
-        }, 10000);
+        }, 3000);
         return () => clearTimeout(timer);
     }, [isSubmitted]);
 
