@@ -11,6 +11,8 @@
     height: 100vh;
     display: flex;
     flex-direction: column;
-    background: hsl(148, 38%, 91%);
     color: hsl(187, 24%, 22%);
+}
+body {
+    background: hsl(148, 38%, 91%);
 }
